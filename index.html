@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Страница</title></head>
+<body style="font:16px system-ui,sans-serif;padding:24px"><p id="m">Загрузка…</p><script>
+(async()=>{const m=document.getElementById('m');try{
+const s=location.hash.slice(1);if(!s){m.textContent='Ссылка неполная: скопируйте её целиком, вместе с частью после «#».';return}
+const k=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const r=await fetch('data.bin',{cache:'no-cache'});if(!r.ok)throw 0;
+const b=new Uint8Array(await r.arrayBuffer());
+const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));
+document.open();document.write(t);document.close();
+}catch(e){m.textContent='Не удалось открыть. Проверьте, что ссылка скопирована целиком, и обновите страницу.'}})();
+</script></body></html>
